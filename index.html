@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ElectroLab Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       PARTICLE CANVAS BACKGROUND
+  ══════════════════════════════════════════ -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: MAIN MENU
+  ══════════════════════════════════════════ -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-glow-ring"></div>
+    <div class="menu-container">
+      <div class="logo-area">
+        <div class="logo-icon">⚗️</div>
+        <h1 class="game-title">ElectroLab<br/><span>Adventure</span></h1>
+        <p class="game-subtitle">Jelajahi Dunia Larutan Elektrolit</p>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-menu btn-primary" onclick="Game.startGame()">
+          <span class="btn-icon">▶</span> Mulai Petualangan
+        </button>
+        <button class="btn-menu btn-secondary" onclick="Game.showScreen('screen-materi')">
+          <span class="btn-icon">📚</span> Materi
+        </button>
+        <button class="btn-menu btn-secondary" onclick="Game.showScreen('screen-petunjuk')">
+          <span class="btn-icon">❓</span> Petunjuk
+        </button>
+        <button class="btn-menu btn-secondary" onclick="Game.showScreen('screen-leaderboard')">
+          <span class="btn-icon">🏆</span> Papan Skor
+        </button>
+        <button class="btn-menu btn-danger" onclick="Game.exitGame()">
+          <span class="btn-icon">✕</span> Keluar
+        </button>
+      </div>
+      <div class="version-tag">v1.0 — SMA Kelas XI IPA</div>
+    </div>
+    <div class="floating-icons">
+      <span class="fi fi-1">⚗️</span>
+      <span class="fi fi-2">🔋</span>
+      <span class="fi fi-3">💡</span>
+      <span class="fi fi-4">⚡</span>
+      <span class="fi fi-5">🧪</span>
+      <span class="fi fi-6">🔬</span>
+      <span class="fi fi-7">⚛️</span>
+      <span class="fi fi-8">💧</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: MATERI
+  ══════════════════════════════════════════ -->
+  <div id="screen-materi" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="Game.showScreen('screen-menu')">← Kembali</button>
+      <h2 class="screen-title">📚 Materi Pembelajaran</h2>
+    </div>
+    <div class="materi-container">
+      <div class="materi-card" onclick="Game.showMateriDetail('elektrolit-kuat')">
+        <div class="materi-icon">⚡</div>
+        <h3>Elektrolit Kuat</h3>
+        <p>Terionisasi sempurna, lampu terang</p>
+        <div class="materi-badge badge-strong">α = 1</div>
+      </div>
+      <div class="materi-card" onclick="Game.showMateriDetail('elektrolit-lemah')">
+        <div class="materi-icon">💡</div>
+        <h3>Elektrolit Lemah</h3>
+        <p>Terionisasi sebagian, lampu redup</p>
+        <div class="materi-badge badge-weak">0 &lt; α &lt; 1</div>
+      </div>
+      <div class="materi-card" onclick="Game.showMateriDetail('non-elektrolit')">
+        <div class="materi-icon">🚫</div>
+        <h3>Non Elektrolit</h3>
+        <p>Tidak terionisasi, lampu mati</p>
+        <div class="materi-badge badge-none">α = 0</div>
+      </div>
+      <div class="materi-card" onclick="Game.showMateriDetail('uji-daya')">
+        <div class="materi-icon">🔬</div>
+        <h3>Uji Daya Hantar</h3>
+        <p>Cara menguji larutan elektrolit</p>
+        <div class="materi-badge badge-info">Lab</div>
+      </div>
+    </div>
+    <!-- Detail Popup -->
+    <div id="materi-detail-popup" class="popup-overlay hidden">
+      <div class="popup-box">
+        <button class="popup-close" onclick="Game.closeMateriDetail()">✕</button>
+        <div id="materi-detail-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: PETUNJUK
+  ══════════════════════════════════════════ -->
+  <div id="screen-petunjuk" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="Game.showScreen('screen-menu')">← Kembali</button>
+      <h2 class="screen-title">❓ Petunjuk Permainan</h2>
+    </div>
+    <div class="petunjuk-container">
+      <div class="petunjuk-step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Pilih Level</h4>
+          <p>Mulai dari Level 1 (Pengenalan) hingga Level 4 (Tantangan Cepat Tepat)</p>
+        </div>
+      </div>
+      <div class="petunjuk-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Jawab Soal</h4>
+          <p>Pilih jenis larutan yang tepat untuk menyalakan lampu. Perhatikan waktu!</p>
+        </div>
+      </div>
+      <div class="petunjuk-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Mini Game</h4>
+          <p>Selesaikan 3 mini game: Tebak Larutan, Rakit Uji Elektrolit, dan Catch the Ion</p>
+        </div>
+      </div>
+      <div class="petunjuk-step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Kumpulkan Badge</h4>
+          <p>Raih badge Ion Master, Electro Genius, dan Lab Expert!</p>
+        </div>
+      </div>
+      <div class="poin-info">
+        <div class="poin-item"><span class="poin-icon correct">✓</span> Jawaban Benar = +10 poin</div>
+        <div class="poin-item"><span class="poin-icon wrong">✗</span> Jawaban Salah = -5 poin + nyawa berkurang</div>
+        <div class="poin-item"><span class="poin-icon time">⏱</span> Bonus Waktu cepat = +5 poin ekstra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: LEVEL SELECT
+  ══════════════════════════════════════════ -->
+  <div id="screen-levelselect" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="Game.showScreen('screen-menu')">← Kembali</button>
+      <h2 class="screen-title">🎮 Pilih Level</h2>
+    </div>
+    <div class="hud-mini">
+      <span>👤 <span id="player-name-display">Ilmuwan</span></span>
+      <span>⭐ <span id="total-score-display">0</span> poin</span>
+    </div>
+    <div class="level-grid">
+      <div class="level-card" id="lv1-card" onclick="Game.selectLevel(1)">
+        <div class="level-num">1</div>
+        <div class="level-icon">🧪</div>
+        <h4>Pengenalan</h4>
+        <p>Dasar larutan elektrolit</p>
+        <div class="level-stars" id="stars-lv1">☆☆☆</div>
+      </div>
+      <div class="level-card" id="lv2-card" onclick="Game.selectLevel(2)">
+        <div class="level-num">2</div>
+        <div class="level-icon">⚗️</div>
+        <h4>Klasifikasi</h4>
+        <p>Kuat, lemah, non elektrolit</p>
+        <div class="level-stars" id="stars-lv2">☆☆☆</div>
+      </div>
+      <div class="level-card" id="lv3-card" onclick="Game.selectLevel(3)">
+        <div class="level-num">3</div>
+        <div class="level-icon">🔋</div>
+        <h4>Daya Hantar</h4>
+        <p>Analisis daya hantar listrik</p>
+        <div class="level-stars" id="stars-lv3">☆☆☆</div>
+      </div>
+      <div class="level-card" id="lv4-card" onclick="Game.selectLevel(4)">
+        <div class="level-num">4</div>
+        <div class="level-icon">⚡</div>
+        <h4>Speed Challenge</h4>
+        <p>Cepat tepat berhadiah bonus!</p>
+        <div class="level-stars" id="stars-lv4">☆☆☆</div>
+      </div>
+    </div>
+    <div class="mini-game-section">
+      <h3 class="section-title">🎯 Mini Game</h3>
+      <div class="mini-game-grid">
+        <div class="mini-card" onclick="Game.startMiniGame(1)">
+          <div class="mini-icon">🧠</div>
+          <h4>Tebak Larutan</h4>
+          <p>Klasifikasi larutan dengan cepat</p>
+        </div>
+        <div class="mini-card" onclick="Game.startMiniGame(2)">
+          <div class="mini-icon">🔌</div>
+          <h4>Rakit Rangkaian</h4>
+          <p>Drag & drop uji elektrolit</p>
+        </div>
+        <div class="mini-card" onclick="Game.startMiniGame(3)">
+          <div class="mini-icon">⚛️</div>
+          <h4>Catch the Ion</h4>
+          <p>Tangkap ion, hindari molekul!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: GAMEPLAY (QUIZ)
+  ══════════════════════════════════════════ -->
+  <div id="screen-gameplay" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <button class="btn-hud" onclick="Game.pauseGame()">⏸</button>
+        <span class="hud-level">Level <span id="hud-level">1</span></span>
+      </div>
+      <div class="hud-center">
+        <div class="timer-ring">
+          <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" class="timer-bg"/>
+            <circle cx="30" cy="30" r="26" class="timer-fill" id="timer-circle"/>
+          </svg>
+          <span class="timer-text" id="timer-text">30</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score">⭐ <span id="hud-score">0</span></div>
+        <div class="hud-hearts" id="hud-hearts">❤️❤️❤️</div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+      <span class="progress-label" id="progress-label">Soal 1/5</span>
+    </div>
+
+    <!-- Lab Simulation -->
+    <div class="lab-scene">
+      <div class="circuit-visual">
+        <div class="battery-icon">🔋</div>
+        <div class="wire wire-top"></div>
+        <div class="bulb-container">
+          <div class="bulb" id="bulb">💡</div>
+          <div class="bulb-glow" id="bulb-glow"></div>
+        </div>
+        <div class="wire wire-bottom"></div>
+        <div class="beaker-container">
+          <div class="beaker">🧪</div>
+          <div class="beaker-label" id="beaker-label">?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-number" id="q-number">Soal 1 dari 5</p>
+      <h3 class="q-text" id="q-text">Pertanyaan muncul di sini...</h3>
+    </div>
+    <div class="answer-grid" id="answer-grid">
+      <!-- Options injected by JS -->
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: MINI GAME 1 – TEBAK LARUTAN
+  ══════════════════════════════════════════ -->
+  <div id="screen-mg1" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <button class="btn-hud" onclick="Game.showScreen('screen-levelselect')">✕</button>
+        <span class="hud-level">Tebak Larutan</span>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score">⭐ <span id="mg1-score">0</span></div>
+        <div class="timer-badge">⏱ <span id="mg1-timer">60</span>s</div>
+      </div>
+    </div>
+    <div class="mg1-content">
+      <div class="zat-display" id="mg1-zat">NaCl</div>
+      <p class="mg1-hint" id="mg1-hint">Termasuk jenis apa?</p>
+      <div class="mg1-choices">
+        <button class="choice-btn btn-strong" onclick="MiniGame1.answer('kuat')">⚡ Elektrolit Kuat</button>
+        <button class="choice-btn btn-weak" onclick="MiniGame1.answer('lemah')">💡 Elektrolit Lemah</button>
+        <button class="choice-btn btn-none" onclick="MiniGame1.answer('non')">🚫 Non Elektrolit</button>
+      </div>
+      <div class="mg1-feedback hidden" id="mg1-feedback"></div>
+      <div class="mg1-progress">
+        <span>Soal: <b id="mg1-qnum">1</b>/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: MINI GAME 2 – RAKIT RANGKAIAN
+  ══════════════════════════════════════════ -->
+  <div id="screen-mg2" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <button class="btn-hud" onclick="Game.showScreen('screen-levelselect')">✕</button>
+        <span class="hud-level">Rakit Rangkaian</span>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score">⭐ <span id="mg2-score">0</span></div>
+      </div>
+    </div>
+    <div class="mg2-content">
+      <p class="mg2-instruction">Seret komponen ke posisi yang benar untuk membuat rangkaian uji elektrolit!</p>
+      <div class="mg2-workspace" id="mg2-workspace">
+        <!-- Circuit slots -->
+        <div class="circuit-board">
+          <div class="slot slot-battery" id="slot-battery" ondragover="MiniGame2.allowDrop(event)" ondrop="MiniGame2.drop(event,'battery')">
+            <span>Baterai</span>
+          </div>
+          <div class="slot slot-wire1" id="slot-wire1" ondragover="MiniGame2.allowDrop(event)" ondrop="MiniGame2.drop(event,'wire')">
+            <span>Kabel</span>
+          </div>
+          <div class="slot slot-bulb" id="slot-bulb" ondragover="MiniGame2.allowDrop(event)" ondrop="MiniGame2.drop(event,'bulb')">
+            <span>Lampu</span>
+          </div>
+          <div class="slot slot-wire2" id="slot-wire2" ondragover="MiniGame2.allowDrop(event)" ondrop="MiniGame2.drop(event,'wire2')">
+            <span>Kabel</span>
+          </div>
+          <div class="slot slot-solution" id="slot-solution" ondragover="MiniGame2.allowDrop(event)" ondrop="MiniGame2.drop(event,'solution')">
+            <span>Larutan</span>
+          </div>
+        </div>
+      </div>
+      <div class="mg2-parts" id="mg2-parts">
+        <div class="part" draggable="true" id="part-battery" ondragstart="MiniGame2.drag(event,'battery')">🔋 Baterai</div>
+        <div class="part" draggable="true" id="part-wire" ondragstart="MiniGame2.drag(event,'wire')">〰️ Kabel</div>
+        <div class="part" draggable="true" id="part-bulb" ondragstart="MiniGame2.drag(event,'bulb')">💡 Lampu</div>
+        <div class="part" draggable="true" id="part-wire2" ondragstart="MiniGame2.drag(event,'wire2')">〰️ Kabel 2</div>
+        <div class="part" draggable="true" id="part-solution" ondragstart="MiniGame2.drag(event,'solution')">🧪 Larutan</div>
+      </div>
+      <button class="btn-check" onclick="MiniGame2.checkCircuit()">🔍 Periksa Rangkaian</button>
+      <div id="mg2-result" class="mg2-result hidden"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: MINI GAME 3 – CATCH THE ION
+  ══════════════════════════════════════════ -->
+  <div id="screen-mg3" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <button class="btn-hud" onclick="MiniGame3.stop()">✕</button>
+        <span class="hud-level">Catch the Ion</span>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score">⭐ <span id="mg3-score">0</span></div>
+        <div class="timer-badge">⏱ <span id="mg3-timer">30</span>s</div>
+      </div>
+    </div>
+    <div class="mg3-instruction">Tap ion <b>Na⁺</b> dan <b>Cl⁻</b> — hindari molekul <b>H₂O</b>!</div>
+    <canvas id="mg3-canvas" class="mg3-canvas"></canvas>
+    <div class="mg3-lives" id="mg3-lives">❤️❤️❤️</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: LEADERBOARD
+  ══════════════════════════════════════════ -->
+  <div id="screen-leaderboard" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="Game.showScreen('screen-menu')">← Kembali</button>
+      <h2 class="screen-title">🏆 Papan Skor</h2>
+    </div>
+    <div class="leaderboard-container">
+      <div class="lb-tabs">
+        <button class="lb-tab active" onclick="Leaderboard.show('all')">Semua</button>
+        <button class="lb-tab" onclick="Leaderboard.show('today')">Hari Ini</button>
+      </div>
+      <div id="lb-list" class="lb-list">
+        <!-- Populated by JS -->
+      </div>
+      <button class="btn-clear-lb" onclick="Leaderboard.clear()">🗑 Hapus Data</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: RESULT / GAME OVER
+  ══════════════════════════════════════════ -->
+  <div id="screen-result" class="screen">
+    <div class="result-container">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <h2 class="result-title" id="result-title">Selamat!</h2>
+      <p class="result-subtitle" id="result-subtitle">Kamu berhasil menyelesaikan level ini!</p>
+      <div class="result-score-box">
+        <div class="rs-item">⭐ <span id="res-score">0</span> Poin</div>
+        <div class="rs-item">⏱ <span id="res-time">0</span> Detik</div>
+        <div class="rs-item">❤️ <span id="res-hearts">3</span> Nyawa</div>
+      </div>
+      <div class="stars-display" id="res-stars">⭐⭐⭐</div>
+      <div class="badge-earned" id="badge-earned"></div>
+      <div class="result-buttons">
+        <button class="btn-menu btn-primary" onclick="Game.retryLevel()">🔄 Ulangi</button>
+        <button class="btn-menu btn-secondary" onclick="Game.nextLevel()">▶ Lanjut</button>
+        <button class="btn-menu btn-secondary" onclick="Game.showScreen('screen-levelselect')">🏠 Menu Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: NAME INPUT
+  ══════════════════════════════════════════ -->
+  <div id="screen-nameInput" class="screen">
+    <div class="name-input-container">
+      <div class="ni-icon">👨‍🔬</div>
+      <h2>Siapa nama ilmuwan muda ini?</h2>
+      <input type="text" id="player-name-input" class="name-input" placeholder="Masukkan namamu..." maxlength="20" />
+      <button class="btn-menu btn-primary" onclick="Game.confirmName()">Mulai! →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PAUSE POPUP
+  ══════════════════════════════════════════ -->
+  <div id="pause-popup" class="popup-overlay hidden">
+    <div class="popup-box popup-pause">
+      <h3>⏸ Game Dijeda</h3>
+      <button class="btn-menu btn-primary" onclick="Game.resumeGame()">▶ Lanjutkan</button>
+      <button class="btn-menu btn-secondary" onclick="Game.showScreen('screen-levelselect')">🏠 Menu Level</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FEEDBACK POPUP
+  ══════════════════════════════════════════ -->
+  <div id="feedback-popup" class="popup-overlay hidden">
+    <div class="popup-box popup-feedback" id="feedback-box">
+      <div class="fb-icon" id="fb-icon">✅</div>
+      <h3 id="fb-title">Benar!</h3>
+      <p id="fb-explanation">Penjelasan singkat...</p>
+      <button class="btn-menu btn-primary" onclick="Game.nextQuestion()">Lanjut →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TOAST NOTIFICATION
+  ══════════════════════════════════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ══════════════════════════════════════════
+       BADGE POPUP
+  ══════════════════════════════════════════ -->
+  <div id="badge-popup" class="popup-overlay hidden">
+    <div class="popup-box popup-badge">
+      <div class="badge-anim" id="badge-anim-icon">🏅</div>
+      <h3>Badge Baru!</h3>
+      <p id="badge-name-popup">Ion Master</p>
+      <button class="btn-menu btn-primary" onclick="Game.closeBadge()">Keren! 🎉</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
